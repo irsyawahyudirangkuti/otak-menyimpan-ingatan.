@@ -1,11 +1,11 @@
 import React from "react";
 import { Composition } from "remotion";
-import { BrainMemory } from "./Video";
+import { FaceRecognition } from "./Video";
 
 export const RemotionRoot: React.FC = () => (
   <Composition
-    id="BrainMemory"
-    component={BrainMemory}
+    id="FaceRecognition"
+    component={FaceRecognition}
     durationInFrames={1800}
     fps={30}
     width={1080}
