@@ -1,32 +1,27 @@
-name: Render Remotion video
-
+name: Render 3D AI Face Recognition
 on:
   push:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Install dependencies
-        run: npm install
-      - name: Render MP4
+          cache: npm
+      - run: npm install
+      - name: Render 3D explainer
         run: npm run render
       - name: Upload MP4
         uses: actions/upload-artifact@v4
         with:
-          name: otak-menyimpan-ingatan-mp4
-          path: out/otak-menyimpan-ingatan.mp4
+          name: ai-face-recognition-3d-mp4
+          path: out/ai-face-recognition.mp4
           if-no-files-found: error
           retention-days: 7
