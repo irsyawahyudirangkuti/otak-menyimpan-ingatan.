@@ -43,5 +43,5 @@ const World:React.FC<{scene:number;frame:number}> = ({scene,frame}) => {
 export const Pyramid3D:React.FC<{scene:number;frame:number}> = ({scene,frame}) => {
  const camX=scene===1?-1.4:scene===2?Math.sin(frame/55)*.7:scene===3?1.2:Math.sin(frame/90)*.25;
  const camY=scene===4?3.4:2.7;
- return <div style={{width:"100%",height:"100%"}}><ThreeCanvas width={960} height={960} camera={{position:[camX+4.8,camY,8.8],fov:43}} shadows><World scene={scene} frame={frame}/></ThreeCanvas></div>;
+ return <div style={{width:"100%",height:"100%"}}><ThreeCanvas width={960} height={960} camera={{position:[camX+4.8,camY,8.8],fov:52}} shadows><World scene={scene} frame={frame}/></ThreeCanvas></div>;
 };
