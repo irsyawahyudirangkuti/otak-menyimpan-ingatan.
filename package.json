@@ -1,0 +1,19 @@
+{
+  "name": "otak-menyimpan-ingatan",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "remotion bundle src/index.ts",
+    "render": "remotion render src/index.ts BrainMemory out/otak-menyimpan-ingatan.mp4 --codec h264"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.316",
+    "remotion": "4.0.316",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.18",
+    "typescript": "5.7.3"
+  }
+}
