@@ -1,19 +1,23 @@
 {
-  "name": "otak-menyimpan-ingatan",
-  "version": "1.0.0",
+  "name": "ai-face-recognition-explainer",
+  "version": "1.1.0",
   "private": true,
   "scripts": {
     "build": "remotion bundle src/index.ts",
-    "render": "remotion render src/index.ts BrainMemory out/otak-menyimpan-ingatan.mp4 --codec h264"
+    "render": "remotion render src/index.ts FaceRecognition out/ai-face-recognition.mp4 --codec h264"
   },
   "dependencies": {
     "@remotion/cli": "4.0.316",
+    "@remotion/three": "4.0.316",
+    "@react-three/fiber": "8.17.14",
+    "three": "0.172.0",
     "remotion": "4.0.316",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },
   "devDependencies": {
     "@types/react": "18.3.18",
+    "@types/three": "0.172.0",
     "typescript": "5.7.3"
   }
 }
