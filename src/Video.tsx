@@ -1,7 +1,8 @@
 import React from "react";
 import {AbsoluteFill,interpolate,useCurrentFrame,useVideoConfig,Easing} from "remotion";
 import {Pyramid3D} from "./Pyramid3D";
-const C={ink:"#293548",paper:"#FFF4DF",orange:"#E77B48",teal:"#278E86"};
+
+const C={ink:"#293548",orange:"#E77B48",teal:"#278E86"};
 const scenes=[
  {tag:"SEBUAH KISAH DARI GIZA",title:"PIRAMIDA\nDI DEPAN MATA",story:"Pagi itu, Kha—seorang pekerja muda dalam kisah kita—melihat proyek raksasa yang sedang tumbuh di dataran Giza.",fact:"MESIR KUNO • ± 4.500 TAHUN LALU",accent:C.orange},
  {tag:"BABAK 1 • DI TAMBANG",title:"SEMUA BERMULA\nDARI BATU",story:"Kha mengikuti rombongan ke tambang. Batu kapur dipotong menjadi balok. Batu khusus seperti granit didatangkan dari tempat yang jauh.",fact:"BATU KAPUR DAN GRANIT",accent:"#D5A34F"},
@@ -11,20 +12,27 @@ const scenes=[
  {tag:"BABAK 5 • KERJA BERSAMA",title:"SEDIKIT DEMI\nSEDIKIT...",story:"Lapisan demi lapisan disusun dengan teliti. Kha akhirnya mengerti: piramida bukan hasil satu orang, melainkan perencanaan, keterampilan, dan kerja banyak orang.",fact:"HASIL DARI ORGANISASI DAN KETERAMPILAN",accent:C.orange}
 ];
 const clamp={extrapolateLeft:"clamp" as const,extrapolateRight:"clamp" as const};
+
 export const PyramidExplainer:React.FC=()=>{
- const frame=useCurrentFrame();const {fps}=useVideoConfig();const idx=Math.min(5,Math.floor(frame/300));const local=frame-idx*300;const s=scenes[idx];
- const intro=interpolate(local,[0,22],[0,1],{...clamp,easing:Easing.out(Easing.back(1.1))});const outro=interpolate(local,[278,300],[1,0],clamp);const alpha=Math.min(intro,outro);
- return <AbsoluteFill style={{background:C.paper,fontFamily:"Arial,Helvetica,sans-serif",color:C.ink,overflow:"hidden"}}>
+ const frame=useCurrentFrame();
+ const {fps}=useVideoConfig();
+ const idx=Math.min(5,Math.floor(frame/300));
+ const local=frame-idx*300;
+ const s=scenes[idx];
+ const intro=interpolate(local,[0,22],[0,1],{...clamp,easing:Easing.out(Easing.back(1.05))});
+ const outro=interpolate(local,[278,300],[1,0],clamp);
+ const alpha=Math.min(intro,outro);
+ const seconds=Math.floor(frame/fps);
+ return <AbsoluteFill style={{background:"#CDA66D",fontFamily:"Arial,Helvetica,sans-serif",color:"#fff",overflow:"hidden"}}>
   <AbsoluteFill><Pyramid3D scene={idx} frame={frame}/></AbsoluteFill>
-  <AbsoluteFill style={{background:"linear-gradient(180deg,rgba(18,32,47,.12) 0%,rgba(18,32,47,0) 32%,rgba(18,32,47,.05) 54%,rgba(18,32,47,.88) 100%)"}}/>
-  <div style={{position:"absolute",top:55,left:58,right:58,display:"flex",justifyContent:"space-between",alignItems:"center",fontSize:19,fontWeight:900,letterSpacing:2,color:"#fff",textShadow:"0 2px 8px #273342"}}><span>GIZA CHRONICLES</span><span>{String(idx+1).padStart(2,"0")} / 06</span></div>
-  <div style={{position:"absolute",top:108,left:58,right:58,height:7,background:"rgba(255,255,255,.35)",borderRadius:8,overflow:"hidden"}}><div style={{height:"100%",width:(frame/1800*100)+"%",background:s.accent,borderRadius:8}}/></div>
-  <div style={{position:"absolute",left:58,right:58,bottom:110,opacity:alpha,transform:"translateY("+(1-intro)*38+"px)"}}>
-   <div style={{display:"inline-block",padding:"11px 16px",background:s.accent,color:"#fff",fontSize:17,fontWeight:900,letterSpacing:1.5,borderRadius:6,marginBottom:18,boxShadow:"0 5px 18px rgba(0,0,0,.18)"}}>{s.tag}</div>
-   <div style={{fontSize:61,lineHeight:1.01,fontWeight:900,letterSpacing:-1.8,color:"#fff",whiteSpace:"pre-line",textShadow:"0 3px 12px rgba(0,0,0,.4)"}}>{s.title}</div>
-   <div style={{marginTop:18,padding:"19px 22px",background:"rgba(255,248,233,.96)",borderLeft:"8px solid "+s.accent,borderRadius:8,fontSize:25,lineHeight:1.35,fontWeight:600,color:C.ink,boxShadow:"0 8px 28px rgba(0,0,0,.2)"}}>{s.story}</div>
-   <div style={{marginTop:15,fontSize:17,fontWeight:900,letterSpacing:1.1,color:"#fff",textShadow:"0 2px 8px #273342"}}>{s.fact}</div>
+  <AbsoluteFill style={{background:"linear-gradient(180deg,rgba(20,29,38,.34) 0%,rgba(20,29,38,0) 24%,rgba(20,29,38,0) 48%,rgba(20,29,38,.2) 62%,rgba(15,24,34,.92) 100%)"}}/>
+  <div style={{position:"absolute",top:54,left:52,right:52,display:"flex",justifyContent:"space-between",alignItems:"center",fontSize:18,fontWeight:900,letterSpacing:2,textShadow:"0 2px 10px #17212b"}}><span>HISTORY IN MOTION</span><span>{String(idx+1).padStart(2,"0")} / 06</span></div>
+  <div style={{position:"absolute",top:94,left:52,right:52,height:6,background:"rgba(255,255,255,.38)",borderRadius:8,overflow:"hidden"}}><div style={{height:"100%",width:(frame/1800*100)+"%",background:s.accent,borderRadius:8}}/></div>
+  <div style={{position:"absolute",top:132,left:52,padding:"9px 14px",background:s.accent,borderRadius:5,fontSize:15,fontWeight:900,letterSpacing:1.3,boxShadow:"0 4px 16px rgba(0,0,0,.2)"}}>{s.tag}</div>
+  <div style={{position:"absolute",left:52,right:52,bottom:82,opacity:alpha,transform:"translateY("+(1-intro)*24+"px)"}}>
+   <div style={{fontSize:54,lineHeight:1.02,fontWeight:900,letterSpacing:-1.5,whiteSpace:"pre-line",textShadow:"0 3px 15px rgba(0,0,0,.55)",marginBottom:17}}>{s.title}</div>
+   <div style={{padding:"18px 20px",background:"rgba(255,247,229,.96)",borderLeft:"7px solid "+s.accent,borderRadius:7,fontSize:24,lineHeight:1.32,fontWeight:600,color:C.ink,boxShadow:"0 8px 28px rgba(0,0,0,.22)"}}>{s.story}</div>
+   <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginTop:14,fontSize:15,fontWeight:900,letterSpacing:1.2,textShadow:"0 2px 8px #17212b"}}><span>{s.fact}</span><span>{seconds}s</span></div>
   </div>
-  <div style={{position:"absolute",bottom:43,left:58,right:58,display:"flex",justifyContent:"space-between",fontSize:15,fontWeight:800,letterSpacing:1.8,color:"#fff",textShadow:"0 2px 8px #273342"}}><span>SEBUAH EXPLAINER BERBENTUK CERITA</span><span>{Math.floor(frame/fps)}s</span></div>
  </AbsoluteFill>;
 };
