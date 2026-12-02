@@ -3,9 +3,9 @@ import {ThreeCanvas} from "@remotion/three";
 
 const sand="#D9AD70",stone="#D8B77F",stone2="#B98C55",skin="#B9784D",cloth="#2B9A91",dark="#3D2A25",gold="#E9BE6B";
 const Box:React.FC<{p:[number,number,number];s:[number,number,number];c:string}> = ({p,s,c}) => <mesh position={p} castShadow receiveShadow><boxGeometry args={s}/><meshStandardMaterial color={c} roughness={0.88}/></mesh>;
-const Palm:React.FC<{x:number;z:number;scale?:number}> = ({x,z,scale={1}}) => <group position={[x,0,z]} scale={scale}><mesh position={[0,1.25,0]}><cylinderGeometry args={[.13,.2,2.5,8]}/><meshStandardMaterial color="#795137"/></mesh>{Array.from({length:7},(_,i)=><mesh key={i} position={[Math.cos(i*Math.PI/3)*.65,2.45+Math.sin(i*2)*.12,Math.sin(i*Math.PI/3)*.65]} rotation={[0,0,Math.cos(i*Math.PI/3)*-.5]}><coneGeometry args={[.22,.95,5]}/><meshStandardMaterial color="#347A50" roughness={.9}/></mesh>)}</group>;
+const Palm:React.FC<{x:number;z:number;scale?:number}> = ({x,z,scale=1}) => <group position={[x,0,z]} scale={scale}><mesh position={[0,1.25,0]}><cylinderGeometry args={[.13,.2,2.5,8]}/><meshStandardMaterial color="#795137"/></mesh>{Array.from({length:7},(_,i)=><mesh key={i} position={[Math.cos(i*Math.PI/3)*.65,2.45+Math.sin(i*2)*.12,Math.sin(i*Math.PI/3)*.65]} rotation={[0,0,Math.cos(i*Math.PI/3)*-.5]}><coneGeometry args={[.22,.95,5]}/><meshStandardMaterial color="#347A50" roughness={.9}/></mesh>)}</group>;
 const PyramidShape:React.FC<{x:number;z:number;size:number;h:number}> = ({x,z,size,h}) => <group position={[x,0,z]}><mesh position={[0,h/2,0]}><coneGeometry args={[size,h,4,1]}/><meshStandardMaterial color="#D9B77F" roughness={1}/></mesh><mesh position={[0,h/2,0]} rotation={[0,Math.PI/4,0]}><coneGeometry args={[size,h,4,1]}/><meshStandardMaterial color="#E8C994" roughness={1}/></mesh></group>;
-const Worker:React.FC<{x:number;z:number;frame:number;scale?:number;shirt?:string;walk?:boolean}> = ({x,z,frame,scale={1},shirt=cloth,walk=true}) => {
+const Worker:React.FC<{x:number;z:number;frame:number;scale?:number;shirt?:string;walk?:boolean}> = ({x,z,frame,scale=1,shirt=cloth,walk=true}) => {
  const step=walk?Math.sin(frame/5)*.48:Math.sin(frame/18)*.05;
  const arm=walk?Math.sin(frame/5+Math.PI)*.55:Math.sin(frame/16)*.14;
  return <group position={[x,0,z]} scale={scale}>
