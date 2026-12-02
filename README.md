@@ -1,0 +1,1 @@
+# otak-menyimpan-ingatan.
