@@ -1,0 +1,35 @@
+name: Render 3D Anime - How Humans Learned to Use Fire
+on:
+  push:
+    branches: [episode-api]
+    paths:
+      - ".github/workflows/render-fire.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender
+      - name: Generate 3D character and forest assets with Blender
+        run: blender --background --python blender/create_fire_assets.py
+      - name: Install Remotion dependencies
+        run: npm install
+      - name: Render 60-second 3D anime explainer
+        run: npx remotion render src/index.ts FireExplainer out/how-humans-learned-fire.mp4 --codec h264
+      - name: Upload MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: how-humans-learned-fire-3d-anime
+          path: out/how-humans-learned-fire.mp4
+          if-no-files-found: error
+          retention-days: 7
