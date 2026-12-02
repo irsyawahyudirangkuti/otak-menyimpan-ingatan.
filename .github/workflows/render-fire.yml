@@ -4,6 +4,9 @@ on:
     branches: [episode-api]
     paths:
       - ".github/workflows/render-fire.yml"
+      - "blender/create_fire_assets.py"
+      - "src/FireScene3D.tsx"
+      - "src/FireVideo.tsx"
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,12 +19,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Install Blender
+      - name: Install Blender and its Python dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender
+          sudo apt-get install -y blender python3-numpy
       - name: Generate 3D character and forest assets with Blender
-        run: blender --background --python blender/create_fire_assets.py
+        run: |
+          set -e
+          blender --background --python blender/create_fire_assets.py
+          test -s public/models/nara.glb
+          test -s public/models/forest.glb
       - name: Install Remotion dependencies
         run: npm install
       - name: Render 60-second 3D anime explainer
