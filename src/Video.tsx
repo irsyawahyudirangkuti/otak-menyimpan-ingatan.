@@ -9,7 +9,7 @@ const scenes = [
   {kicker:"TAHAP 02",title:"WAJAH DIPETAKAN\nMENJADI FITUR",sub:"Titik-titik penting membantu menggambarkan struktur wajah.",tag:"03 / 06"},
   {kicker:"TAHAP 03",title:"AI MENGOLAH\nPOLA WAJAH",sub:"Model menghasilkan representasi numerik yang disebut face embedding.",tag:"04 / 06"},
   {kicker:"TAHAP 04",title:"DATA WAJAH\nDIBANDINGKAN",sub:"Sistem menghitung kemiripan dengan data referensi yang terdaftar.",tag:"05 / 06"},
-  {kicker:"KESIMPULAN",title:"WAJAH MENJADI DATA,\nDATA MENJADI KECocOKAN",sub:"Pengenalan wajah bekerja dengan mencari kecocokan pola, bukan memahami identitas seperti manusia.",tag:"06 / 06"}
+  {kicker:"KESIMPULAN",title:"WAJAH MENJADI DATA,\nDATA MENJADI KECOCOKAN",sub:"Pengenalan wajah bekerja dengan mencari kecocokan pola, bukan memahami identitas seperti manusia.",tag:"06 / 06"}
 ];
 const clamp = {extrapolateLeft:"clamp" as const,extrapolateRight:"clamp" as const};
 export const FaceRecognition: React.FC = () => {
