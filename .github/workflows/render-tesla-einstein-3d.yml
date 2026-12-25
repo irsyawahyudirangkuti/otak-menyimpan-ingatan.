@@ -20,12 +20,14 @@ jobs:
       - name: Install Blender and FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender ffmpeg
+          sudo apt-get install -y blender ffmpeg libegl1 libgl1 libglx-mesa0 libegl-mesa0 libgbm1
           blender --version
       - name: Build and render the 3D film
         run: |
           mkdir -p out
-          blender -b -t 4 --python blender/tesla_einstein_film.py
+          export LIBGL_ALWAYS_SOFTWARE=1
+          export EGL_PLATFORM=surfaceless
+          blender -b --gpu-backend opengl -t 4 --python blender/tesla_einstein_film.py
           ffmpeg -y -framerate 30 -i out/frames/frame_%04d.png -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p out/tesla-vs-einstein-3d-anime.mp4
           test -s out/tesla-vs-einstein-3d-anime.mp4
           rm -rf out/frames
