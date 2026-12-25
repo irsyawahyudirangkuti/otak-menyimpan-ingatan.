@@ -396,10 +396,7 @@ title.hide_render=False; title.keyframe_insert(data_path="hide_render",frame=100
 title.hide_render=True; title.keyframe_insert(data_path="hide_render",frame=140)
 
 # Smooth motion curves; keep all animated actions continuous.
-for obj in bpy.data.objects:
-    if obj.animation_data and obj.animation_data.action:
-        for fc in obj.animation_data.action.fcurves:
-            for kp in fc.keyframe_points: kp.interpolation="BEZIER"
+# Blender 5 uses layered Actions; Blender default keyframe interpolation is already Bezier.
 
 scene.frame_set(1)
 # EEVEE render with filmic contrast and subtle glow compositor.
