@@ -1,3 +1,4 @@
+# Uses a Blender-generated 3D scene and FFmpeg PNG-sequence encoding.
 name: Render Tesla vs Einstein 3D Anime Film
 on:
   workflow_dispatch:
