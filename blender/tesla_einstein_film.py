@@ -345,10 +345,10 @@ def pulse_sphere(name, loc, material, keys):
     return o
 pulse_sphere("Tesla charge orb",(-1.15,-1.0,3.0),cyan,[(1,.001),(150,.001),(180,.25),(240,.7),(270,.001),(510,.001),(570,.35),(630,.8),(690,.001),(900,.001)])
 pulse_sphere("Einstein gravity core",(1.15,-1.0,3.0),violet,[(1,.001),(150,.001),(180,.001),(240,.4),(270,.001),(510,.001),(570,.5),(630,.8),(690,.001),(900,.001)])
-for f,s in [(1,.001),(570,.001),(630,.2),(650,5.5),(680,.001),(900,.001)]:
-    pts=[(s*cos(j*2*pi/128),-.95,3.4+s*sin(j*2*pi/128)) for j in range(129)]
-    shock=curve("final collision shockwave",pts,white_glow,.045,True)
-    shock.keyframe_insert(data_path="bevel_depth",frame=f)
+shock_pts=[(cos(j*2*pi/128),-.95,3.4+sin(j*2*pi/128)) for j in range(129)]
+shock=curve("final collision shockwave",shock_pts,white_glow,.045,True)
+for f,sz in [(1,.001),(570,.001),(630,.2),(650,5.5),(680,.001),(900,.001)]:
+    key(shock,f,scale=(sz,sz,sz))
 
 # Animated debris burst and embers.
 for i in range(36):
@@ -391,6 +391,8 @@ title=text3d("TESLA  /  EINSTEIN",(0,-2.2,6.6),.48,white_glow)
 title.keyframe_insert(data_path="location",frame=1)
 title.location=(0,-2.2,6.6); title.keyframe_insert(data_path="location",frame=100)
 title.location=(0,-2.2,8.5); title.keyframe_insert(data_path="location",frame=140)
+title.hide_render=False; title.keyframe_insert(data_path="hide_render",frame=1)
+title.hide_render=False; title.keyframe_insert(data_path="hide_render",frame=100)
 title.hide_render=True; title.keyframe_insert(data_path="hide_render",frame=140)
 
 # Smooth motion curves; keep all animated actions continuous.
