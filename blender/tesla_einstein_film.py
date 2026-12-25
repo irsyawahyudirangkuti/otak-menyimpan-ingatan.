@@ -1,3 +1,4 @@
+# Pipeline revision: PNG sequence is encoded to MP4 by the workflow.
 import bpy, math, random, os
 from mathutils import Vector
 from math import sin, cos, pi
