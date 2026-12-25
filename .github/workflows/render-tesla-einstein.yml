@@ -1,37 +1,39 @@
-name: Render Tesla vs Einstein Cinematic 3D Anime
+name: Render Tesla vs Einstein Anime Duel
 on:
   workflow_dispatch:
   push:
     branches: [episode-api]
     paths:
       - ".github/workflows/render-tesla-einstein.yml"
-      - "blender/tesla_einstein_cinematic.py"
+      - "src/TeslaEinsteinDuel.tsx"
+      - "src/Root.tsx"
+      - "package.json"
+      - "package-lock.json"
 permissions:
   contents: read
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
           ref: episode-api
-      - name: Install Blender
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y blender
-          blender --version
-      - name: Render cinematic 3D anime video
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Render animated 2D anime duel
         run: |
           mkdir -p out
-          blender -b -t 2 --python blender/tesla_einstein_cinematic.py
-          test -s out/tesla-vs-einstein-cinematic.mp4
-      - name: Upload MP4 and Blender project
+          npx remotion render src/index.ts TeslaEinsteinDuel out/tesla-vs-einstein-anime-duel.mp4 --codec h264 --crf 18
+          test -s out/tesla-vs-einstein-anime-duel.mp4
+      - name: Upload MP4
         uses: actions/upload-artifact@v4
         with:
-          name: tesla-vs-einstein-cinematic-3d-anime
-          path: |
-            out/tesla-vs-einstein-cinematic.mp4
-            out/tesla-einstein.blend
+          name: tesla-vs-einstein-anime-duel
+          path: out/tesla-vs-einstein-anime-duel.mp4
           if-no-files-found: error
           retention-days: 7
