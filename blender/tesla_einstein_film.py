@@ -11,7 +11,8 @@ for datablocks in (bpy.data.materials, bpy.data.curves, bpy.data.meshes, bpy.dat
     pass
 
 scene = bpy.context.scene
-scene.render.engine = "BLENDER_EEVEE_NEXT" if hasattr(scene, "eevee") is False else "BLENDER_EEVEE"
+engine_ids = bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items.keys()
+scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engine_ids else "BLENDER_EEVEE"
 scene.render.resolution_x = 720
 scene.render.resolution_y = 1280
 scene.render.resolution_percentage = 100
@@ -25,10 +26,12 @@ scene.render.ffmpeg.constant_rate_factor = "HIGH"
 scene.render.filepath = os.path.abspath("out/tesla-vs-einstein-3d-anime.mp4")
 scene.render.image_settings.color_mode = "RGB"
 scene.render.film_transparent = False
-scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items.keys() else "BLENDER_EEVEE"
+engine_ids = bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items.keys()
+scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engine_ids else "BLENDER_EEVEE"
 scene.view_settings.view_transform = "AgX" if "AgX" in [x.name for x in bpy.types.ColorManagedViewSettings.bl_rna.properties["view_transform"].enum_items] else "Standard"
 scene.render.image_settings.color_depth = "8"
-scene.eevee.taa_render_samples = 16 if hasattr(scene, "eevee") else 16
+if hasattr(scene, "eevee"):
+    scene.eevee.taa_render_samples = 16
 scene.world.color = (0.004, 0.008, 0.025)
 scene.render.use_motion_blur = True
 scene.render.motion_blur_shutter = 0.35
