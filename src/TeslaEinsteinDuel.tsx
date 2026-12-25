@@ -56,7 +56,8 @@ export const TeslaEinsteinDuel:React.FC=()=>{
  const local=frame-(idx===0?0:idx===1?150:idx===2?360:idx===3?570:780);
  const s=segments[idx];
  const enter=interpolate(local,[0,18],[0,1],{...clamp,easing:Easing.out(Easing.back(1.1))});
- const exit=interpolate(local,[118,150],[1,0],clamp);
+ const segmentLength=[150,210,210,210,120][idx];
+ const exit=interpolate(local,[segmentLength-32,segmentLength],[1,0],clamp);
  const opacity=Math.min(enter,exit);
  return <AbsoluteFill style={{background:"#080d1b",color:"white",fontFamily:"Arial,Helvetica,sans-serif",overflow:"hidden"}}>
   <AbsoluteFill><Canvas camera={{position:[0,1.1,9],fov:42}} dpr={1}><Arena frame={frame} scene={idx}/></Canvas></AbsoluteFill>
