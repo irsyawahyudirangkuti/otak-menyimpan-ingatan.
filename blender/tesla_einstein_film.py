@@ -400,12 +400,6 @@ title.hide_render=True; title.keyframe_insert(data_path="hide_render",frame=140)
 
 scene.frame_set(1)
 # EEVEE render with filmic contrast and subtle glow compositor.
-scene.use_nodes=True
-nodes=scene.node_tree.nodes; nodes.clear()
-rl=nodes.new("CompositorNodeRLayers")
-gl=nodes.new("CompositorNodeGlare"); gl.glare_type="FOG_GLOW"; gl.quality="MEDIUM"; gl.threshold=1.8
-comp=nodes.new("CompositorNodeComposite")
-scene.node_tree.links.new(rl.outputs["Image"],gl.inputs["Image"])
-scene.node_tree.links.new(gl.outputs["Image"],comp.inputs["Image"])
+# Emissive materials provide the energy glow without a version-specific compositor graph.
 bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath("out/tesla-einstein-scene.blend"))
 bpy.ops.render.render(animation=True)
