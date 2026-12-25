@@ -19,11 +19,8 @@ scene.render.resolution_percentage = 100
 scene.render.fps = 30
 scene.frame_start = 1
 scene.frame_end = 900
-scene.render.image_settings.file_format = "FFMPEG"
-scene.render.ffmpeg.format = "MPEG4"
-scene.render.ffmpeg.codec = "H264"
-scene.render.ffmpeg.constant_rate_factor = "HIGH"
-scene.render.filepath = os.path.abspath("out/tesla-vs-einstein-3d-anime.mp4")
+scene.render.image_settings.file_format = "PNG"
+scene.render.filepath = os.path.abspath("out/frames/frame_")
 scene.render.image_settings.color_mode = "RGB"
 scene.render.film_transparent = False
 engine_ids = bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items.keys()
@@ -35,7 +32,7 @@ if hasattr(scene, "eevee"):
 scene.world.color = (0.004, 0.008, 0.025)
 scene.render.use_motion_blur = True
 scene.render.motion_blur_shutter = 0.35
-os.makedirs("out", exist_ok=True)
+os.makedirs("out/frames", exist_ok=True)
 
 def mat(name, color, metallic=0.0, rough=0.4, emission=0.0):
     m = bpy.data.materials.new(name)
