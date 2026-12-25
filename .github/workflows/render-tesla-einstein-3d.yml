@@ -1,0 +1,36 @@
+name: Render Tesla vs Einstein 3D Anime Film
+on:
+  workflow_dispatch:
+  push:
+    branches: [episode-api]
+    paths:
+      - "blender/tesla_einstein_film.py"
+      - ".github/workflows/render-tesla-einstein-3d.yml"
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: episode-api
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender ffmpeg
+          blender --version
+      - name: Build and render the 3D film
+        run: |
+          mkdir -p out
+          blender -b -t 4 --python blender/tesla_einstein_film.py
+          test -s out/tesla-vs-einstein-3d-anime.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 out/tesla-vs-einstein-3d-anime.mp4
+      - name: Upload MP4 and Blender scene
+        uses: actions/upload-artifact@v4
+        with:
+          name: tesla-vs-einstein-3d-anime
+          path: |
+            out/tesla-vs-einstein-3d-anime.mp4
+            out/tesla-einstein-scene.blend
+          if-no-files-found: error
+          retention-days: 7
