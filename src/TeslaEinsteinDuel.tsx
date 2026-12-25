@@ -84,7 +84,24 @@ export const TeslaEinsteinDuel:React.FC=()=>{
    {scene===1&&<g filter="url(#glow)" opacity={teslaCharge}><circle cx="260" cy="1050" r={140+teslaCharge*160} fill="none" stroke="#61eaff" strokeWidth="12" strokeDasharray="35 18" transform={`rotate(${f*2} 260 1050)`}/><path d="M300 1050 Q480 920 560 1100 T800 1080" stroke="#8cefff" strokeWidth="15" fill="none"/></g>}
    {scene===2&&<g filter="url(#glow)" opacity={einsteinCharge}><ellipse cx="810" cy="1020" rx={260+einsteinCharge*90} ry="110" fill="none" stroke="#d9a6ff" strokeWidth="12" transform={`rotate(${f*2} 810 1020)`}/><ellipse cx="810" cy="1020" rx="180" ry={270+einsteinCharge*70} fill="none" stroke="#b889ff" strokeWidth="9" transform={`rotate(${-f*2} 810 1020)`}/></g>}
    {scene===3&&<g filter="url(#glow)" opacity={clash}><path d={`M80 990 L${540+Math.sin(f)*45} 1170 L1000 930`} fill="none" stroke="#d8faff" strokeWidth={22+clash*20}/><circle cx="540" cy="1060" r={90+clash*260} fill="url(#blue)" opacity=".9"/><circle cx="540" cy="1060" r={70+clash*220} fill="none" stroke="#fff" strokeWidth="8" strokeDasharray="25 16"/></g>}
-   {flash>0&&<rect width="1080" height="1920" fill="#fff" opacity={flash*.82}/>}
+   {/* Animated combat choreography: moving attack projectiles, impact debris and perspective speed lines. */}
+   {scene===1&&<g filter="url(#glow)">
+     <path d={`M ${250+Math.sin(f*.12)*25} 1050 Q ${430+Math.sin(f*.2)*70} ${850+Math.cos(f*.15)*80} ${Math.min(930,300+(t/210)*650)} 1060`} fill="none" stroke="#9cf5ff" strokeWidth={10+teslaCharge*12} strokeLinecap="round" opacity={teslaCharge}/>
+     <circle cx={Math.min(930,300+(t/210)*650)} cy={1060+Math.sin(f*.22)*24} r={22+teslaCharge*28} fill="#e8ffff" opacity={teslaCharge}/>
+     {Array.from({length:12},(_,i)=><path key={i} d={`M ${Math.min(930,300+(t/210)*650)-90-i*9} ${1010+i*9} l -${65+i*5} ${-18+i*4}`} stroke="#70eaff" strokeWidth="4" opacity={teslaCharge*.65} />)}
+   </g>}
+   {scene===2&&<g filter="url(#glow)" transform={`translate(810 1020) rotate(${f*2})`} opacity={einsteinCharge}>
+     <ellipse rx={110+einsteinCharge*100} ry={38+einsteinCharge*38} fill="none" stroke="#f0c9ff" strokeWidth="10" strokeDasharray="22 12"/>
+     <ellipse rx={65+einsteinCharge*65} ry={155+einsteinCharge*80} fill="none" stroke="#a77bff" strokeWidth="7" transform={`rotate(60)`}/>
+     <path d="M-220 0 Q-90 -130 0 0 T220 0" fill="none" stroke="#fff0ff" strokeWidth="7" strokeDasharray="18 15"/>
+   </g>}
+   {scene===3&&<g>
+     {Array.from({length:34},(_,i)=>{const a=i*Math.PI*2/34+f*.09;const r=90+clash*420+((i*37)%90);const x=540+Math.cos(a)*r;const y=1080+Math.sin(a)*r;return <path key={i} d={`M ${x} ${y} l ${Math.cos(a)*(-18-i%5*8)} ${Math.sin(a)*(-18-i%5*8)}`} stroke={i%2?"#8beeff":"#e6b8ff"} strokeWidth={2+i%4} opacity={clash*.85}/>;})}
+     <circle cx="540" cy="1080" r={180+clash*370} fill="none" stroke="#d8faff" strokeWidth={5} opacity={clash*.75} strokeDasharray="24 20"/>
+   </g>}
+   {/* Wind-driven debris keeps the arena alive between attacks. */}
+   {Array.from({length:46},(_,i)=>{const x=(i*191+f*(2+i%6)*3)%1180-50;const y=(i*277-f*(1+i%4)*4+2100)%1920;return <path key={i} d={`M ${x} ${y} l ${8+i%9} ${-4+i%7}`} stroke={i%3===0?"#9beaff":"#b9c4da"} strokeWidth={1+i%3} opacity={.22+.35*pulse(f+i,.07)}/>;})}
+   {flash>0&&<rect width="1080" height="1920" fill="#fff" opacity={flash*.82}/>} 
    {Array.from({length:65},(_,i)=>{const x=(i*173+f*(i%4+1)*4)%1080,y=(i*317-f*(i%5+1)*5+1920)%1920;return <circle key={i} cx={x} cy={y} r={i%4===0?4:2} fill={i%2?"#a5eaff":"#e2b5ff"} opacity={.2+.6*pulse(f+i,.08)}/>;})}
    <rect x="0" y="0" width="1080" height="1920" fill="url(#bg)" opacity=".05"/>
   </svg>
