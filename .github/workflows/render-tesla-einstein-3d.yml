@@ -23,7 +23,9 @@ jobs:
         run: |
           mkdir -p out
           blender -b -t 4 --python blender/tesla_einstein_film.py
+          ffmpeg -y -framerate 30 -i out/frames/frame_%04d.png -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p out/tesla-vs-einstein-3d-anime.mp4
           test -s out/tesla-vs-einstein-3d-anime.mp4
+          rm -rf out/frames
           ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 out/tesla-vs-einstein-3d-anime.mp4
       - name: Upload MP4 and Blender scene
         uses: actions/upload-artifact@v4
