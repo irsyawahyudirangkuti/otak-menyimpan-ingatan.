@@ -30,9 +30,9 @@ scene.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in engine_ids
 scene.view_settings.view_transform = "AgX" if "AgX" in [x.name for x in bpy.types.ColorManagedViewSettings.bl_rna.properties["view_transform"].enum_items] else "Standard"
 scene.render.image_settings.color_depth = "8"
 if hasattr(scene, "eevee"):
-    scene.eevee.taa_render_samples = 16
+    scene.eevee.taa_render_samples = 8
 scene.world.color = (0.004, 0.008, 0.025)
-scene.render.use_motion_blur = True
+scene.render.use_motion_blur = False
 scene.render.motion_blur_shutter = 0.35
 os.makedirs("out/frames", exist_ok=True)
 
